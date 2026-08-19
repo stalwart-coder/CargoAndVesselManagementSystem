@@ -218,9 +218,5 @@ mvn exec:java -Dexec.args="--check"
 
 ### Audit Logging
 - User logins are recorded
-- Shipment status changes and cancellations are logged
-- View audit logs from the notifications dialog (ADMIN only)
+- Shipment status changes and cancellations are logged- View audit logs from the notifications dialog (ADMIN only)
 
-## Screenshots
-
-*(Screenshots to be added)*
