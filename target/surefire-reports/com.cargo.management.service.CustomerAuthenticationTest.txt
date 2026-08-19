@@ -1,0 +1,46 @@
+-------------------------------------------------------------------------------
+Test set: com.cargo.management.service.CustomerAuthenticationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.410 s <<< FAILURE! -- in com.cargo.management.service.CustomerAuthenticationTest
+com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_and_Authenticate -- Time elapsed: 0.355 s <<< ERROR!
+com.cargo.management.dao.DaoException: Failed to create user: A record with the same unique value already exists. Please check for duplicates.
+	at com.cargo.management.dao.DaoException.from(DaoException.java:16)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:126)
+	at com.cargo.management.service.CustomerService.createUser(CustomerService.java:45)
+	at com.cargo.management.service.CustomerService.createCustomer(CustomerService.java:63)
+	at com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_and_Authenticate(CustomerAuthenticationTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'unique1@example.com' for key 'users.uq_users_username'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:118)
+	... 6 more
+
+com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_withWrongPassword_failsLogin -- Time elapsed: 0.017 s <<< ERROR!
+com.cargo.management.dao.DaoException: Failed to create user: A record with the same unique value already exists. Please check for duplicates.
+	at com.cargo.management.dao.DaoException.from(DaoException.java:16)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:126)
+	at com.cargo.management.service.CustomerService.createUser(CustomerService.java:45)
+	at com.cargo.management.service.CustomerService.createCustomer(CustomerService.java:63)
+	at com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_withWrongPassword_failsLogin(CustomerAuthenticationTest.java:99)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'unique2@example.com' for key 'users.uq_users_username'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:118)
+	... 6 more
+

@@ -1,0 +1,95 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.cargo:cargo-vessel-management >------------------
+[INFO] Building Cargo and Vessel Management System 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ cargo-vessel-management ---
+[INFO] skip non existing resourceDirectory D:\projects\cargo_and_vessel_management_system\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ cargo-vessel-management ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ cargo-vessel-management ---
+[INFO] skip non existing resourceDirectory D:\projects\cargo_and_vessel_management_system\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ cargo-vessel-management ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ cargo-vessel-management ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.cargo.management.service.CustomerAuthenticationTest
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.292 s <<< FAILURE! -- in com.cargo.management.service.CustomerAuthenticationTest
+[ERROR] com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_and_Authenticate -- Time elapsed: 0.258 s <<< ERROR!
+com.cargo.management.dao.DaoException: Failed to create user: A record with the same unique value already exists. Please check for duplicates.
+	at com.cargo.management.dao.DaoException.from(DaoException.java:16)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:126)
+	at com.cargo.management.service.CustomerService.createUser(CustomerService.java:45)
+	at com.cargo.management.service.CustomerService.createCustomer(CustomerService.java:63)
+	at com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_and_Authenticate(CustomerAuthenticationTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'unique1@example.com' for key 'users.uq_users_username'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:118)
+	... 6 more
+
+[ERROR] com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_withWrongPassword_failsLogin -- Time elapsed: 0.012 s <<< ERROR!
+com.cargo.management.dao.DaoException: Failed to create user: A record with the same unique value already exists. Please check for duplicates.
+	at com.cargo.management.dao.DaoException.from(DaoException.java:16)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:126)
+	at com.cargo.management.service.CustomerService.createUser(CustomerService.java:45)
+	at com.cargo.management.service.CustomerService.createCustomer(CustomerService.java:63)
+	at com.cargo.management.service.CustomerAuthenticationTest.testCreateCustomer_withWrongPassword_failsLogin(CustomerAuthenticationTest.java:99)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'unique2@example.com' for key 'users.uq_users_username'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.cargo.management.dao.UserDao.create(UserDao.java:118)
+	... 6 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   CustomerAuthenticationTest.testCreateCustomer_and_Authenticate:54 ╗ Dao Failed to create user: A record with the same unique value already exists. Please check for duplicates.
+[ERROR]   CustomerAuthenticationTest.testCreateCustomer_withWrongPassword_failsLogin:99 ╗ Dao Failed to create user: A record with the same unique value already exists. Please check for duplicates.
+[INFO] 
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.659 s
+[INFO] Finished at: 2026-08-15T21:50:38+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project cargo-vessel-management: 
+[ERROR] 
+[ERROR] Please refer to D:\projects\cargo_and_vessel_management_system\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
